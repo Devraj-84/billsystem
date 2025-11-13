@@ -1,6 +1,7 @@
 <!-- project2/templates/project2/dashboard.html -->
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,11 +15,13 @@
             background-color: #f8f9fa;
             color: #333;
         }
+
         h1 {
             color: #ff74b0;
             text-align: center;
             margin-bottom: 30px;
         }
+
         .section {
             background: rgb(254, 254, 254);
             padding: 20px;
@@ -26,6 +29,7 @@
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
+
         h2 {
             color: #0a0a0a;
             border-bottom: 2px solid #d411ed;
@@ -38,18 +42,23 @@
             border-collapse: collapse;
             margin-top: 10px;
         }
-        th, td {
+
+        th,
+        td {
             border: 1px solid #dee2e6;
             padding: 12px;
             text-align: left;
         }
+
         th {
             background-color: #dee2e6;
             color: white;
         }
+
         tr:nth-child(even) {
             background-color: #f2f2f3;
         }
+
         tr:hover {
             background-color: #e9ecef;
         }
@@ -60,10 +69,12 @@
             text-decoration: none;
             font-weight: bold;
         }
+
         a:hover {
             text-decoration: underline;
             color: #b7c5d3;
         }
+
         .btn {
             display: inline-block;
             padding: 10px 15px;
@@ -73,18 +84,29 @@
             border-radius: 5px;
             margin: 5px;
         }
+
         .btn:hover {
             background-color: #c14848;
         }
 
         /* Responsive Design */
         @media (max-width: 768px) {
-            body { padding: 10px; }
-            table { font-size: 14px; }
-            th, td { padding: 8px; }
+            body {
+                padding: 10px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th,
+            td {
+                padding: 8px;
+            }
         }
     </style>
 </head>
+
 <body>
     <h1>Dashboard</h1>
     <p style="text-align: center;">Welcome to your billing system dashboard!</p>
@@ -101,30 +123,30 @@
     <div class="section">
         <h2>Recent Bills</h2>
         {% if recent_bills %}
-            <table>
-                <thead>
-                    <tr>
-                        <th>Invoice Number</th>
-                        <th>Customer</th>
-                        <th>Date</th>
-                        <th>Total Amount</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for bill in recent_bills %}
-                        <tr>
-                            <td>{{ bill.invoice_number }}</td>
-                            <td>{{ bill.customer.name|default:"N/A" }}</td>
-                            <td>{{ bill.date|date:"Y-m-d H:i" }}</td>
-                            <td>₹{{ bill.total_amount|floatformat:2 }}</td>
-                            <td><a href="{% url 'project2:bill_detail' bill.pk %}">View Details</a></td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+        <table>
+            <thead>
+                <tr>
+                    <th>Invoice Number</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Total Amount</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bill in recent_bills %}
+                <tr>
+                    <td>{{ bill.invoice_number }}</td>
+                    <td>{{ bill.customer.name|default:"N/A" }}</td>
+                    <td>{{ bill.date|date:"Y-m-d H:i" }}</td>
+                    <td>₹{{ bill.total_amount|floatformat:2 }}</td>
+                    <td><a href="{% url 'project2:bill_detail' bill.pk %}">View Details</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
         {% else %}
-            <p>No recent bills found.</p>
+        <p>No recent bills found.</p>
         {% endif %}
         <br>
         <a href="{% url 'project2:create_bill' %}" class="btn">Create New Bill</a>
@@ -140,4 +162,5 @@
         </ul>
     </div>
 </body>
+
 </html>
