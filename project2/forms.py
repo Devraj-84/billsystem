@@ -1,13 +1,11 @@
 from django import forms
 from .models import Product, Customer, Bill, BillItem
 
-
 class ProductForm(forms.ModelForm):
-    """Form for managing Product details."""
     class Meta:
         model = Product
-        fields = ['category', 'name', 'sku', 'price', 'gst_percent', 'stock']
-
+        fields = ['category', 'name', 'product_code', 'price', 'gst_percent', 'stock']
+     
 
 class CustomerForm(forms.ModelForm):
     """Form for managing Customer details."""

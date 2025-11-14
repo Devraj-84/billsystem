@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Bill - Billing System</title>
+    <style>
+
+    body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        h1 {
+            color: #ff74b0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            background: rgb(254, 254, 254);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h2 {
+            color: #0a0a0a;
+            border-bottom: 2px solid #d411ed;
+            padding-bottom: 10px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        select,
+        textarea {
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #000000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #c14848;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        a {
+            color: #641c1c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: #b7c5d3;
+        }
+
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Create New Bill</h1>
+    <div class="section">
+        <form method="post">
+            {% csrf_token %}
+            <label for="customer">Customer:</label>
+            <select name="customer" id="customer" required>
+                {% for customer in customers %}
+                    <option value="{{ customer.pk }}">{{ customer.name }}</option>
+                {% endfor %}
+            </select>
+            <label for="items">Items (JSON format, e.g., [{"product_id": 1, "quantity": 2}]):</label>
+            <textarea name="items" id="items" rows="10" placeholder='[{"product_id": 1, "quantity": 2}]' required></textarea>
+            <button type="submit" class="btn">Create Bill</button>
+        </form>
+        <div class="back-link">
+            <a href="{% url 'project2:dashboard' %}">Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>
